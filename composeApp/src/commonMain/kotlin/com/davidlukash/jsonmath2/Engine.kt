@@ -1,0 +1,48 @@
+package com.davidlukash.jsonmath2
+
+import com.ionspin.kotlin.bignum.decimal.BigDecimal
+
+abstract class Engine {
+    fun evaluateConditionBlock(conditionBlock: ConditionBlock) {
+        conditionBlock.operations.forEach { (condition, operations) ->
+            val value = evaluateCondition(condition)
+            if (value) operations.forEach { operation ->
+                evaluateOperation(operation)
+            }
+        }
+    }
+
+    fun evaluateCondition(condition: Condition): Boolean {
+        return evaluateCondition(condition.name, condition.arguments.map { evaluateExpression(it) })
+    }
+
+    fun evaluateExpression(expression: Expression): BigDecimal {
+        return when (expression.type) {
+            ExpressionType.NUMBER -> BigDecimal.parseString(expression.expression!!)
+            ExpressionType.REFERENCE -> getReference(expression.expression!!)
+            ExpressionType.CONDITION -> {
+                val value = evaluateCondition(expression.condition!!)
+                if (value) BigDecimal.ONE else BigDecimal.ZERO
+            }
+            ExpressionType.OPERATION -> evaluateOperation(expression.operation!!)
+        }
+    }
+
+    fun evaluateOperation(operation: Operation): BigDecimal {
+        val operationName = operation.operation
+        val arguments = operation.arguments.map { evaluateExpression(it) }
+        val value = evaluateOperation(operationName, arguments)
+        if (operation.reference != null) {
+            setReference(operation.reference, value)
+        }
+        return value
+    }
+
+    abstract fun getReference(reference: String): BigDecimal
+
+    abstract fun setReference(reference: String, value: BigDecimal)
+
+    abstract fun evaluateCondition(name: String, arguments: List<BigDecimal>): Boolean
+
+    abstract fun evaluateOperation(name: String, arguments: List<BigDecimal>): BigDecimal
+}
