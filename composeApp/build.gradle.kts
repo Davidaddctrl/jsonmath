@@ -31,13 +31,9 @@ kotlin {
     }
 
     sourceSets {
-        androidMain.dependencies {
-        }
         commonMain.dependencies {
-        }
-        commonTest.dependencies {
-        }
-        jvmMain.dependencies {
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.bignum)
         }
     }
 }
