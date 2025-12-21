@@ -67,6 +67,8 @@ abstract class BasicOperatorsEngine(
     override fun evaluateOperation(name: String, arguments: List<BigDecimal>): BigDecimal {
         return when (name) {
             "none" -> arguments[0]
+            "floor" -> arguments[0].floor()
+            "ceil" -> arguments[0].ceil()
             "+" -> {
                 var sum = BigDecimal.ZERO
                 arguments.forEach {
@@ -98,7 +100,6 @@ abstract class BasicOperatorsEngine(
                 val b = arguments[1]
                 a.divide(b, decimalMode)
             }
-
             "max" -> arguments.max()
             "min" -> arguments.min()
             else -> throw IllegalArgumentException("$name is not an operation.")
