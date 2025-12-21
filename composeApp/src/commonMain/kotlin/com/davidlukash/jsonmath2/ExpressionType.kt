@@ -4,5 +4,7 @@ enum class ExpressionType {
     NUMBER,
     REFERENCE,
     CONDITION,
+
+    CONDITIONBLOCK,
     OPERATION
 }

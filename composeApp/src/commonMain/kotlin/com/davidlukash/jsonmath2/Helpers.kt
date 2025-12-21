@@ -17,6 +17,11 @@ fun createExpression(condition: Condition): Expression = Expression(
     condition = condition
 )
 
+fun createExpression(conditionBlock: ConditionBlock): Expression = Expression(
+    type = ExpressionType.CONDITIONBLOCK,
+    conditionBlock = conditionBlock
+)
+
 fun createExpression(operation: Operation): Expression = Expression(
     type = ExpressionType.OPERATION,
     operation = operation

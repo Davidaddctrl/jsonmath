@@ -3,17 +3,17 @@ package com.davidlukash.jsonmath2
 import com.ionspin.kotlin.bignum.decimal.BigDecimal
 
 abstract class Engine {
-    fun evaluateConditionBlock(conditionBlock: ConditionBlock) {
-        conditionBlock.operations.forEach { (condition, operations) ->
+    fun evaluateConditionBlock(conditionBlock: ConditionBlock): BigDecimal {
+        return conditionBlock.operations.mapNotNull { (condition, operations) ->
             val value = evaluateCondition(condition)
-            if (value) operations.forEach { operation ->
+            if (value) operations.map { operation ->
                 evaluateOperation(operation)
-            }
-        }
+            }.lastOrNull() else null
+        }.lastOrNull() ?: BigDecimal.ZERO
     }
 
     fun evaluateCondition(condition: Condition): Boolean {
-        return evaluateCondition(condition.name, condition.arguments.map { evaluateExpression(it) })
+        return evaluateCondition(condition.condition, condition.arguments.map { evaluateExpression(it) })
     }
 
     fun evaluateExpression(expression: Expression): BigDecimal {
@@ -24,6 +24,7 @@ abstract class Engine {
                 val value = evaluateCondition(expression.condition!!)
                 if (value) BigDecimal.ONE else BigDecimal.ZERO
             }
+            ExpressionType.CONDITIONBLOCK -> evaluateConditionBlock(expression.conditionBlock!!)
             ExpressionType.OPERATION -> evaluateOperation(expression.operation!!)
         }
     }
