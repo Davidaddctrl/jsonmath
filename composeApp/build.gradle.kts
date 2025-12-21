@@ -5,7 +5,30 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
     kotlin("plugin.serialization")
+    id("maven-publish")
 }
+
+group = "com.davidlukash.jsonmath"
+version = "1.0.0"
+
+publishing {
+    publications {
+        create<MavenPublication>("kmp") {
+            from(components["kotlin"])
+            pom {
+                name.set("Json Math")
+                description.set("A library for adding math evaluation with JSON")
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            url = uri(System.getProperty("user.home") + "/.m2/repository")
+        }
+    }
+}
+
 
 kotlin {
     androidTarget {
