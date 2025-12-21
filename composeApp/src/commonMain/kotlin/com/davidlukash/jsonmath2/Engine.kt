@@ -15,11 +15,11 @@ abstract class Engine {
     fun evaluateGenerics(generics: List<Generic>): List<BigDecimal> = generics.map { evaluateGeneric(it) }
 
     fun evaluateConditionBlock(conditionBlock: ConditionBlock): BigDecimal {
-        return conditionBlock.operations.mapNotNull { (condition, operations) ->
-            val value = evaluateCondition(condition)
-            if (value) operations.map { operation ->
-                evaluateOperation(operation)
-            }.lastOrNull() else null
+        val operations = conditionBlock.operations.filter { (condition, _) ->
+            evaluateCondition(condition)
+        }
+        return operations.flatMap { (_, innerOperations) ->
+            innerOperations.map { evaluateOperation(it) }
         }.lastOrNull() ?: BigDecimal.ZERO
     }
 
