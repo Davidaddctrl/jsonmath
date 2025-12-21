@@ -2,7 +2,7 @@ package com.davidlukash.jsonmath2
 
 data class Expression(
     val type: ExpressionType,
-    val expression: String?,
-    val condition: Condition?,
-    val operation: Operation?,
+    val expression: String? = null,
+    val condition: Condition? = null,
+    val operation: Operation? = null,
 )
