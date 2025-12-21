@@ -1,1 +1,2 @@
-This is a simple KMP library I built to evaluate mathematical expressions and update values
+This is a simple KMP library I built to evaluate mathematical expressions and be able to modify values.
+Currently, it only supports number values and booleans (as numbers). This is by design. It is meant to be lightweight

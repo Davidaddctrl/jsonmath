@@ -1,4 +1,3 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -37,7 +36,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.davidlukash.jsonmath2"
+    namespace = "com.davidlukash.jsonmath"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {

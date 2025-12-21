@@ -1,4 +1,4 @@
-package com.davidlukash.jsonmath2
+package com.davidlukash.jsonmath
 
 enum class GenericType {
     CONDITION,

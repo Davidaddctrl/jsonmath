@@ -1,4 +1,4 @@
-package com.davidlukash.jsonmath2
+package com.davidlukash.jsonmath
 
 import kotlinx.serialization.Serializable
 

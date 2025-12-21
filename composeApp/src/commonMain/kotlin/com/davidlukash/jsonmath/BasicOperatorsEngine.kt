@@ -1,4 +1,4 @@
-package com.davidlukash.jsonmath2
+package com.davidlukash.jsonmath
 
 import com.ionspin.kotlin.bignum.decimal.BigDecimal
 import com.ionspin.kotlin.bignum.decimal.DecimalMode
