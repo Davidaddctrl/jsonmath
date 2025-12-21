@@ -1,5 +1,8 @@
 package com.davidlukash.jsonmath2
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Expression(
     val type: ExpressionType,
     val expression: String? = null,
