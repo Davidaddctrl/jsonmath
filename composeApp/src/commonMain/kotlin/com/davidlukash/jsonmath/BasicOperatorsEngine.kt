@@ -66,6 +66,7 @@ abstract class BasicOperatorsEngine(
 
     override fun evaluateOperation(name: String, arguments: List<BigDecimal>): BigDecimal {
         return when (name) {
+            "none" -> arguments[0]
             "+" -> {
                 var sum = BigDecimal.ZERO
                 arguments.forEach {

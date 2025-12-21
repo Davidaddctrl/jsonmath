@@ -4,12 +4,12 @@ import com.ionspin.kotlin.bignum.decimal.BigDecimal
 
 fun createExpression(reference: String): Expression = Expression(
     type = ExpressionType.REFERENCE,
-    expression = reference
+    reference = reference
 )
 
 fun createExpression(value: BigDecimal): Expression = Expression(
     type = ExpressionType.NUMBER,
-    expression = value.toPlainString()
+    number = value.toPlainString()
 )
 
 fun createExpression(condition: Condition): Expression = Expression(

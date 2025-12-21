@@ -29,8 +29,8 @@ abstract class Engine {
 
     fun evaluateExpression(expression: Expression): BigDecimal {
         return when (expression.type) {
-            ExpressionType.NUMBER -> BigDecimal.parseString(expression.expression!!)
-            ExpressionType.REFERENCE -> getReference(expression.expression!!)
+            ExpressionType.NUMBER -> BigDecimal.parseString(expression.number!!)
+            ExpressionType.REFERENCE -> getReference(expression.reference!!)
             ExpressionType.CONDITION -> {
                 val value = evaluateCondition(expression.condition!!)
                 if (value) BigDecimal.ONE else BigDecimal.ZERO
