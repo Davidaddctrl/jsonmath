@@ -3,6 +3,17 @@ package com.davidlukash.jsonmath2
 import com.ionspin.kotlin.bignum.decimal.BigDecimal
 
 abstract class Engine {
+    fun evaluateGeneric(generic: Generic): BigDecimal {
+        return when (generic.type) {
+            GenericType.CONDITION -> if (evaluateCondition(generic.condition!!)) BigDecimal.ONE else BigDecimal.ZERO
+            GenericType.CONDITIONBLOCK -> evaluateConditionBlock(generic.conditionBlock!!)
+            GenericType.EXPRESSION -> evaluateExpression(generic.expression!!)
+            GenericType.OPERATION -> evaluateOperation(generic.operation!!)
+        }
+    }
+
+    fun evaluateGenerics(generics: List<Generic>): List<BigDecimal> = generics.map { evaluateGeneric(it) }
+
     fun evaluateConditionBlock(conditionBlock: ConditionBlock): BigDecimal {
         return conditionBlock.operations.mapNotNull { (condition, operations) ->
             val value = evaluateCondition(condition)

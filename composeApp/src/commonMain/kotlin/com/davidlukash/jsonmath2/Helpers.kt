@@ -26,3 +26,23 @@ fun createExpression(operation: Operation): Expression = Expression(
     type = ExpressionType.OPERATION,
     operation = operation
 )
+
+fun createGeneric(condition: Condition): Generic = Generic(
+    type = GenericType.CONDITION,
+    condition = condition
+)
+
+fun createGeneric(conditionBlock: ConditionBlock): Generic = Generic(
+    type = GenericType.CONDITIONBLOCK,
+    conditionBlock = conditionBlock
+)
+
+fun createGeneric(expression: Expression): Generic = Generic(
+    type = GenericType.EXPRESSION,
+    expression = expression
+)
+
+fun createGeneric(operation: Operation): Generic = Generic(
+    type = GenericType.OPERATION,
+    operation = operation
+)
