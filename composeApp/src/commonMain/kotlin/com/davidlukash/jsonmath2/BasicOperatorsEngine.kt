@@ -75,11 +75,11 @@ abstract class BasicOperatorsEngine(
             }
 
             "*" -> {
-                var sum = BigDecimal.ZERO
+                var product = BigDecimal.ONE
                 arguments.forEach {
-                    sum = sum.multiply(it, decimalMode)
+                    product = product.multiply(it, decimalMode)
                 }
-                sum
+                product
             }
 
             "-" -> if (arguments.size != 2)
