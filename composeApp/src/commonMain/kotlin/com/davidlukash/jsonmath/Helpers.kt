@@ -1,48 +1,97 @@
 package com.davidlukash.jsonmath
 
+import com.davidlukash.jsonmath.data.Expression
+import com.davidlukash.jsonmath.data.ExpressionType
+import com.davidlukash.jsonmath.data.FunctionCall
+import com.davidlukash.jsonmath.data.Object
+import com.davidlukash.jsonmath.data.ObjectType
+import com.davidlukash.jsonmath.dsl.ExpressionBuilder
+import com.davidlukash.jsonmath.dsl.ExpressionListBuilder
+import com.davidlukash.jsonmath.dsl.FunctionBuilder
+import com.davidlukash.jsonmath.dsl.ObjectBuilder
 import com.ionspin.kotlin.bignum.decimal.BigDecimal
 
-fun createExpression(reference: String): Expression = Expression(
-    type = ExpressionType.REFERENCE,
-    reference = reference
+fun createObject(value: BigDecimal): Object {
+    return Object(
+        objectType = ObjectType.NUMBER,
+        number = value.toPlainString()
+    )
+}
+
+fun createObject(boolean: Boolean): Object {
+    return Object(
+        objectType = ObjectType.BOOLEAN,
+        boolean = boolean
+    )
+}
+
+fun createObject(string: String): Object {
+    return Object(
+        objectType = ObjectType.STRING,
+        string = string
+    )
+}
+
+fun createObject(list: List<Object>): Object {
+    return Object(
+        objectType = ObjectType.LIST,
+        list = list
+    )
+}
+
+fun createObject(dictionary: Map<Object, Object>): Object {
+    return Object(
+        objectType = ObjectType.DICTIONARY,
+        dictionary = dictionary
+    )
+}
+
+fun createObject(expression: Expression): Object {
+    return Object(
+        objectType = ObjectType.EXPRESSION,
+        expression = expression
+    )
+}
+
+fun createNullObject(): Object {
+    return Object(
+        objectType = ObjectType.NULL,
+    )
+}
+
+fun createExpression(obj: Object): Expression = Expression(
+    type = ExpressionType.OBJECT,
+    `object` = obj
 )
 
-fun createExpression(value: BigDecimal): Expression = Expression(
-    type = ExpressionType.NUMBER,
-    number = value.toPlainString()
+fun createExpression(functionCall: FunctionCall): Expression = Expression(
+    type = ExpressionType.FUNCTIONCALL,
+    functionCall = functionCall
 )
 
-fun createExpression(condition: Condition): Expression = Expression(
-    type = ExpressionType.CONDITION,
-    condition = condition
-)
+fun buildExpression(builder: ExpressionBuilder.() -> Unit): Expression {
+    val expressionBuilder = ExpressionBuilder()
+    expressionBuilder.builder()
+    return expressionBuilder.expression
+}
 
-fun createExpression(conditionBlock: ConditionBlock): Expression = Expression(
-    type = ExpressionType.CONDITIONBLOCK,
-    conditionBlock = conditionBlock
-)
+fun buildExpressionList(builder: ExpressionListBuilder.() -> Unit): List<Expression> {
+    val expressionListBuilder = ExpressionListBuilder()
+    expressionListBuilder.builder()
+    return expressionListBuilder.expressions
+}
 
-fun createExpression(operation: Operation): Expression = Expression(
-    type = ExpressionType.OPERATION,
-    operation = operation
-)
+fun buildFunction(builder: FunctionBuilder.() -> Unit): FunctionCall {
+    val functionBuilder = FunctionBuilder()
+    functionBuilder.builder()
+    return FunctionCall(
+        name = functionBuilder.name,
+        arguments = functionBuilder.expressions
+    )
+}
 
-fun createGeneric(condition: Condition): Generic = Generic(
-    type = GenericType.CONDITION,
-    condition = condition
-)
-
-fun createGeneric(conditionBlock: ConditionBlock): Generic = Generic(
-    type = GenericType.CONDITIONBLOCK,
-    conditionBlock = conditionBlock
-)
-
-fun createGeneric(expression: Expression): Generic = Generic(
-    type = GenericType.EXPRESSION,
-    expression = expression
-)
-
-fun createGeneric(operation: Operation): Generic = Generic(
-    type = GenericType.OPERATION,
-    operation = operation
-)
+fun buildObject(builder: ObjectBuilder.() -> Unit): Object {
+    val objectBuilder = ObjectBuilder()
+    objectBuilder.builder()
+    return objectBuilder.obj
+}

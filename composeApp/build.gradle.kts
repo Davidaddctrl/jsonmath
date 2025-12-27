@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.davidlukash.jsonmath"
-version = "1.0.2"
+version = "1.0.3"
 
 publishing {
     publications {
@@ -54,6 +54,10 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.bignum)
+        }
+
+        commonTest.dependencies {
+
         }
     }
 }
