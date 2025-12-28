@@ -48,8 +48,8 @@ abstract class Scope(
                 exceptionType = "InvalidTypeException",
                 origins
             )
-            if (variable.expectedType != null)
-                if (variable.expectedType != variable.expectedType)
+            if (variable.expectedType != null && value.objectType != ObjectType.NULL)
+                if (value.objectType != variable.expectedType)
                     throw LanguageException(
                         "Variable $name is a ${variable.expectedType.toNaturalName()}",
                         exceptionType = "InvalidTypeException",

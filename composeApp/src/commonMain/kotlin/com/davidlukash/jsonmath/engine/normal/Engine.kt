@@ -172,7 +172,7 @@ abstract class Engine<T : Scope>(
             "InvalidTypeException",
             origins
         )
-        if (type != null) {
+        if (type != null && obj.objectType != ObjectType.NULL) {
             if (obj.objectType != type) throw LanguageException(
                 "Function $functionName takes ${type.toNaturalName()} for argument ${argument.name}",
                 "InvalidTypeException",
@@ -194,7 +194,7 @@ abstract class Engine<T : Scope>(
             "InvalidTypeException",
             origins
         )
-        if (type != null) {
+        if (type != null && obj.objectType != ObjectType.NULL) {
             if (obj.objectType != type) throw LanguageException(
                 "Function $functionName takes ${type.toNaturalName()} for infinite arguments $argumentName",
                 "InvalidTypeException",
@@ -217,7 +217,7 @@ abstract class Engine<T : Scope>(
                 "InvalidTypeException",
                 origins
             )
-            if (itemsType != null) {
+            if (itemsType != null && obj.objectType != ObjectType.NULL) {
                 if (obj.objectType != itemsType) throw LanguageException(
                     "Function $functionName takes ${itemsType.toNaturalName()} list for argument $argumentName",
                     "InvalidTypeException",
