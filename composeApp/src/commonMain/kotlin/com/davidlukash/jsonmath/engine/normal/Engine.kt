@@ -232,7 +232,16 @@ abstract class Engine<T : Scope>(
             block()
         } catch (e: Exception) {
             if (e is LanguageException) {
-                throw e
+                if (e.origins != null)
+                    throw e
+                else {
+                    val languageException = LanguageException(
+                        e.message ?: "No message provided",
+                        e.exceptionType,
+                        origins
+                    )
+                    throw languageException
+                }
             }
             val languageException = LanguageException(
                 e.message ?: "No message provided",

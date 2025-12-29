@@ -11,46 +11,58 @@ import com.davidlukash.jsonmath.dsl.FunctionBuilder
 import com.davidlukash.jsonmath.dsl.ObjectBuilder
 import com.ionspin.kotlin.bignum.decimal.BigDecimal
 
-fun createObject(value: BigDecimal): Object {
-    return Object(
-        objectType = ObjectType.NUMBER,
-        number = value.toPlainString()
-    )
+fun createObject(value: BigDecimal?): Object {
+    return value?.let {
+        Object(
+            objectType = ObjectType.NUMBER,
+            number = value.toPlainString()
+        )
+    } ?: createNullObject()
 }
 
-fun createObject(boolean: Boolean): Object {
-    return Object(
-        objectType = ObjectType.BOOLEAN,
-        boolean = boolean
-    )
+fun createObject(boolean: Boolean?): Object {
+    return boolean?.let {
+        Object(
+            objectType = ObjectType.BOOLEAN,
+            boolean = boolean
+        )
+    } ?: createNullObject()
 }
 
-fun createObject(string: String): Object {
-    return Object(
-        objectType = ObjectType.STRING,
-        string = string
-    )
+fun createObject(string: String?): Object {
+    return string?.let {
+        Object(
+            objectType = ObjectType.STRING,
+            string = string
+        )
+    } ?: createNullObject()
 }
 
-fun createObject(list: List<Object>): Object {
-    return Object(
-        objectType = ObjectType.LIST,
-        list = list
-    )
+fun createObject(list: List<Object>?): Object {
+    return list?.let {
+        Object(
+            objectType = ObjectType.LIST,
+            list = list
+        )
+    } ?: createNullObject()
 }
 
-fun createObject(dictionary: Map<Object, Object>): Object {
-    return Object(
-        objectType = ObjectType.DICTIONARY,
-        dictionary = dictionary
-    )
+fun createObject(dictionary: Map<Object, Object>?): Object {
+    return dictionary?.let {
+        Object(
+            objectType = ObjectType.DICTIONARY,
+            dictionary = dictionary
+        )
+    } ?: createNullObject()
 }
 
-fun createObject(expression: Expression): Object {
-    return Object(
-        objectType = ObjectType.EXPRESSION,
-        expression = expression
-    )
+fun createObject(expression: Expression?): Object {
+    return expression?.let {
+        Object(
+            objectType = ObjectType.EXPRESSION,
+            expression = expression
+        )
+    } ?: createNullObject()
 }
 
 fun createNullObject(): Object {
