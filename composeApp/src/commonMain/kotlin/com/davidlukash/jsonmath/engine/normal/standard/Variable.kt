@@ -28,7 +28,7 @@ fun <T : Scope> Engine<T>.registerStandardVariable() {
                 val variableName = args[0].asString()!!
                 val isGlobal = args[1].asBoolean()!!
                 val scope = if (isGlobal) scopes.first() else scopes.last()
-                scope.getVariable(variableName, origins)
+                scope.getVariable(variableName)
             },
             FunctionDescriptor(
                 "variable.set",
@@ -50,7 +50,7 @@ fun <T : Scope> Engine<T>.registerStandardVariable() {
                 val value = args[1]
                 val isGlobal = args[2].asBoolean()!!
                 val scope = if (isGlobal) scopes.first() else scopes.last()
-                scope.setVariable(variableName, value, origins)
+                scope.setVariable(variableName, value)
                 value
             },
             FunctionDescriptor(
@@ -89,7 +89,7 @@ fun <T : Scope> Engine<T>.registerStandardVariable() {
                 val variableName = args[0].asString()!!
                 val isGlobal = args[1].asBoolean()!!
                 val scope = if (isGlobal) scopes.first() else scopes.last()
-                createObject(scope.getVariableDescriptor(variableName, origins).set != null)
+                createObject(scope.getVariableDescriptor(variableName).set != null)
             }
         )
     )

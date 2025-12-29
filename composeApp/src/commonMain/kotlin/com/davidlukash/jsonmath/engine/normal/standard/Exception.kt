@@ -38,15 +38,15 @@ fun <T : Scope> Engine<T>.registerStandardException() {
 
                 checkListArgument(
                     name, "tryBlock", false,
-                    ObjectType.EXPRESSION, tryBlockUnchecked, origins
+                    ObjectType.EXPRESSION, tryBlockUnchecked
                 )
                 checkListArgument(
                     name, "catchBlock", false,
-                    ObjectType.EXPRESSION, catchBlockUnchecked, origins
+                    ObjectType.EXPRESSION, catchBlockUnchecked
                 )
                 checkListArgument(
                     name, "finallyBlock", false,
-                    ObjectType.EXPRESSION, finallyBlockUnchecked, origins
+                    ObjectType.EXPRESSION, finallyBlockUnchecked
                 )
 
                 val tryBlock = tryBlockUnchecked.map { it.asExpression()!! }
@@ -57,7 +57,7 @@ fun <T : Scope> Engine<T>.registerStandardException() {
                     evaluateExpressions(tryBlock, scopes, origins, indexLabel = "expression").lastOrNull()
                         ?: createNullObject()
                 } catch (e: LanguageException) {
-                    scopes.last().setVariable(exceptionName, e.toObject(), origins)
+                    scopes.last().setVariable(exceptionName, e.toObject())
                     evaluateExpressions(catchBlock, scopes, origins, indexLabel = "expression").lastOrNull()
                         ?: createNullObject()
                 } finally {
@@ -72,21 +72,26 @@ fun <T : Scope> Engine<T>.registerStandardException() {
                 arguments = listOf(
                     ArgumentDescriptor(name = "exception", type = ObjectType.DICTIONARY)
                 )
-            ) { args, _, origins ->
-                val exceptionUnverified = args[0].asDictionary()!!
+            ) { args, _, _ ->
+                val exception = args[0].asDictionary()!!
 
-                if (!exceptionUnverified.containsKey(createObject("message")) || !exceptionUnverified.containsKey(
+                if (!exception.containsKey(createObject("message")) || !exception.containsKey(
                         createObject("exceptionType")
                     )
                 ) {
                     throw LanguageException(
                         "Function $name takes an exception in dictionary format {message: String, exceptionType: String}",
                         "InvalidTypeException",
-                        origins
                     )
                 }
 
-                createNullObject()
+                val message = exception[createObject("message")]!!.asString("Function $name exception[message]")
+                val exceptionType = exception[createObject("message")]!!.asString("Function $name exception[message]")
+
+                throw LanguageException(
+                    message,
+                    exceptionType
+                )
             }
         )
     )

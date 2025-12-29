@@ -44,13 +44,8 @@ fun <T : Scope> Engine<T>.registerStandardList() {
                     ArgumentDescriptor(name = "index", type = ObjectType.NUMBER)
                 )
             ) { args, _, origins ->
-                val index = args[1].asNumber()!!
-                if (!index.isWholeNumber()) throw LanguageException(
-                    "Index must be an integer",
-                    "InvalidTypeException",
-                    origins
-                )
-                args[0].asList()!![index.intValue(true)]
+                val index = args[1].asInteger("Function $name argument index").intValue(true)
+                args[0].asList()!![index]
             },
             FunctionDescriptor(
                 name = "list.replace",
@@ -61,19 +56,13 @@ fun <T : Scope> Engine<T>.registerStandardList() {
                     ArgumentDescriptor(name = "index", type = ObjectType.NUMBER),
                     ArgumentDescriptor(name = "value", type = null, nullable = true),
                 )
-            ) { args, _, origins ->
+            ) { args, _, _ ->
                 val list = args[0].asList()!!
-                val index = args[1].asNumber()!!
-                if (!index.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument index",
-                    "InvalidTypeException",
-                    origins
-                )
-                val integerIndex = index.intValue(true)
+                val index = args[1].asInteger("Function $name argument index").intValue(true)
                 val value = args[2]
 
                 createObject(list.mapIndexed { i, obj ->
-                    if (i == integerIndex) value else obj
+                    if (i == index) value else obj
                 })
             },
             FunctionDescriptor(
@@ -99,15 +88,10 @@ fun <T : Scope> Engine<T>.registerStandardList() {
                 )
             ) { args, _, origins ->
                 val list = args[0].asList()!!
-                val index = args[1].asNumber()!!
-                if (!index.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument index",
-                    "InvalidTypeException",
-                    origins
-                )
+                val index = args[1].asInteger("Function $name argument index").intValue(true)
                 createObject(
                     list.filterIndexed { idx, _ ->
-                        idx != index.intValue(true)
+                        idx != index
                     }
                 )
             },
@@ -129,21 +113,9 @@ fun <T : Scope> Engine<T>.registerStandardList() {
                     ArgumentDescriptor(name = "a", type = ObjectType.NUMBER),
                     ArgumentDescriptor(name = "b", type = ObjectType.NUMBER),
                 )
-            ) { args, _, origins ->
-                val aUnchecked = args[0].asNumber()!!
-                val bUnchecked = args[1].asNumber()!!
-                if (!aUnchecked.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument a",
-                    "InvalidTypeException",
-                    origins
-                )
-                if (!bUnchecked.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument b",
-                    "InvalidTypeException",
-                    origins
-                )
-                val a = aUnchecked.intValue(true)
-                val b = bUnchecked.intValue(true)
+            ) { args, _, _ ->
+                val a = args[0].asInteger("Function $name argument a").intValue(true)
+                val b = args[1].asInteger("Function $name argument b").intValue(true)
                 createObject((a..<b).toList().map { createObject(it.toBigDecimal()) })
             },
             FunctionDescriptor(
@@ -164,15 +136,8 @@ fun <T : Scope> Engine<T>.registerStandardList() {
                 )
             ) { args, _, origins ->
                 val list = args[0].asList()!!
-                val indexUnchecked = args[1].asNumber()!!
+                val index = args[1].asInteger("Function $name argument index").intValue(true)
                 val default = args[2]
-                if (!indexUnchecked.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument index",
-                    "InvalidTypeException",
-                    origins
-                )
-
-                val index = indexUnchecked.intValue(true)
 
                 list.getOrElse(index) { default }
             },
@@ -199,23 +164,10 @@ fun <T : Scope> Engine<T>.registerStandardList() {
                     ArgumentDescriptor(name = "a", type = ObjectType.NUMBER),
                     ArgumentDescriptor(name = "b", type = ObjectType.NUMBER),
                 )
-            ) { args, _, origins ->
+            ) { args, _, _ ->
                 val list = args[0].asList()!!
-                val aUnchecked = args[1].asNumber()!!
-                val bUnchecked = args[2].asNumber()!!
-
-                if (!aUnchecked.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument a",
-                    "InvalidTypeException",
-                    origins
-                )
-                if (!bUnchecked.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument b",
-                    "InvalidTypeException",
-                    origins
-                )
-                val a = aUnchecked.intValue(true)
-                val b = bUnchecked.intValue(true)
+                val a = args[0].asInteger("Function $name argument a").intValue(true)
+                val b = args[1].asInteger("Function $name argument b").intValue(true)
 
                 createObject(list.slice(a..<b))
             }

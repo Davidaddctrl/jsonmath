@@ -26,16 +26,16 @@ fun <T : Scope> Engine<T>.registerStandardDictionary() {
                 val values = args[1].asList()!!
                 checkListArgument(
                     name, "keys", true,
-                    null, keys, origins
+                    null, keys
                 )
                 checkListArgument(
                     name, "values", true,
-                    null, values, origins
+                    null, values
                 )
                 if (keys.size != values.size) throw LanguageException(
                     "Function data.constructDictionary" +
                             " takes equal size lists for arguments 1 and 2",
-                    "InvalidArgumentException",
+                    "InvalidTypeException",
                     origins
                 )
                 val dictionary = (keys zip values).toMap()

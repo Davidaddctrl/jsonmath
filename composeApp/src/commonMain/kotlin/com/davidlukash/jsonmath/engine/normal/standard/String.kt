@@ -48,23 +48,10 @@ fun <T : Scope> Engine<T>.registerStandardString() {
                     ArgumentDescriptor(name = "a", type = ObjectType.NUMBER),
                     ArgumentDescriptor(name = "b", type = ObjectType.NUMBER),
                 )
-            ) { args, _, origins ->
+            ) { args, _, _ ->
                 val string = args[0].asString()!!
-                val aUnchecked = args[1].asNumber()!!
-                val bUnchecked = args[2].asNumber()!!
-
-                if (!aUnchecked.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument a",
-                    "InvalidTypeException",
-                    origins
-                )
-                if (!bUnchecked.isWholeNumber()) throw LanguageException(
-                    "Function $name takes an integer for argument b",
-                    "InvalidTypeException",
-                    origins
-                )
-                val a = aUnchecked.intValue(true)
-                val b = bUnchecked.intValue(true)
+                val a = args[1].asInteger("Function $name argument a").intValue(true)
+                val b = args[2].asInteger("Function $name argument b").intValue(true)
 
                 createObject(string.slice(a..<b))
             },

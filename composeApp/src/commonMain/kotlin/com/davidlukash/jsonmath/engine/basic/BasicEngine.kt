@@ -1,6 +1,7 @@
 package com.davidlukash.jsonmath.engine.basic
 
 import com.davidlukash.jsonmath.createExpression
+import com.davidlukash.jsonmath.createObject
 import com.davidlukash.jsonmath.data.Object
 import com.davidlukash.jsonmath.data.Expression
 import com.davidlukash.jsonmath.data.ExpressionType
@@ -23,13 +24,18 @@ abstract class BasicEngine<T : BasicScope> {
         origins: List<OriginNode>,
         indexLabel: String = "index"
     ): List<Object> {
-        return expressions.mapIndexed { index, expression ->
-            evaluateExpression(
-                expression,
-                scopes,
-                origins + OriginNode("${expression.type.toNaturalName()} $indexLabel ${index + 1}", listOf(expression))
-            )
-        }
+        return withHandling(origins) {
+            createObject( expressions.mapIndexed { index, expression ->
+                evaluateExpression(
+                    expression,
+                    scopes,
+                    origins + OriginNode(
+                        "${expression.type.toNaturalName()} $indexLabel ${index + 1}",
+                        listOf(expression)
+                    )
+                )
+            })
+        }.asList()!!
     }
 
     fun evaluateFunctionCall(functionCall: FunctionCall, scopes: List<T>, origins: List<OriginNode>): Object {

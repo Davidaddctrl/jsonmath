@@ -53,7 +53,7 @@ fun <T : Scope> Engine<T>.registerStandardControl() {
                 val expressions = args[0].asList()!!
                 checkListArgument(
                     name, "expressions", false,
-                    ObjectType.EXPRESSION, expressions, origins
+                    ObjectType.EXPRESSION, expressions
                 )
                 createObject(
                     evaluateExpressions(
@@ -78,8 +78,8 @@ fun <T : Scope> Engine<T>.registerStandardControl() {
                 val condition = args[0].asBoolean()!!
                 val a = args[1].asList()!!
                 val b = args[2].asList()!!
-                checkListArgument(name, "a", false, ObjectType.EXPRESSION, a, origins)
-                checkListArgument(name, "b", false, ObjectType.EXPRESSION, b, origins)
+                checkListArgument(name, "a", false, ObjectType.EXPRESSION, a)
+                checkListArgument(name, "b", false, ObjectType.EXPRESSION, b)
                 (if (condition)
                     evaluateExpressions(
                         a.map { it.asExpression()!! },
@@ -110,13 +110,13 @@ fun <T : Scope> Engine<T>.registerStandardControl() {
                 val block = args[2].asList()!!
                 checkListArgument(
                     name, "block", false,
-                    ObjectType.EXPRESSION, block, origins
+                    ObjectType.EXPRESSION, block
                 )
                 val localScope = scopes.last()
                 val expressions = block.map { it.asExpression()!! }
                 createObject(
                     list.map { i ->
-                        localScope.setVariable(variableName, i, origins)
+                        localScope.setVariable(variableName, i)
                         evaluateExpressions(
                             expressions,
                             scopes,
@@ -139,7 +139,7 @@ fun <T : Scope> Engine<T>.registerStandardControl() {
                 val block = args[1].asList()!!
                 checkListArgument(
                     name, "block", false,
-                    ObjectType.EXPRESSION, block, origins
+                    ObjectType.EXPRESSION, block
                 )
                 val expressions = block.map { it.asExpression()!! }
                 val whileConditionOrigin = OriginNode("While condition", listOf(condition))

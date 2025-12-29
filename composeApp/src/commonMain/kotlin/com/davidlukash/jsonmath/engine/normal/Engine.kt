@@ -80,8 +80,7 @@ abstract class Engine<T : Scope>(
             val function = functions.find { it.name == name }
             if (function == null) throw LanguageException(
                 "Function $name does not exist",
-                "FunctionDoesNotExistException",
-                origins
+                "FunctionDoesNotExistException"
             )
             val requiredArguments = function.arguments.filter { !it.optional }
             val optionalArguments = function.arguments.filter { it.optional }
@@ -89,47 +88,42 @@ abstract class Engine<T : Scope>(
             if (function.arguments.takeLast(optionalArguments.size) != optionalArguments)
                 throw LanguageException(
                     "Function $name has a wrong definition. An optional argument cannot be between two required arguments",
-                    "InvalidFunctionDefinitionError",
-                    origins
+                    "InvalidFunctionDefinitionError"
                 )
 
             if (optionalArguments.isNotEmpty() && infiniteArguments)
                 throw LanguageException(
                     "Function $name has a wrong definition. Cannot use optional and infinite arguments",
-                    "InvalidFunctionDefinitionError",
-                    origins
+                    "InvalidFunctionDefinitionError"
                 )
             if (!infiniteArguments) {
                 if (arguments.size !in (requiredArguments.size)..(requiredArguments.size + optionalArguments.size)) {
                     if (optionalArguments.isEmpty()) {
                         throw LanguageException(
                             "Function $name takes ${requiredArguments.size} arguments",
-                            "InvalidArgumentsException",
-                            origins
+                            "InvalidArgumentsException"
                         )
                     } else {
                         throw LanguageException(
                             "Function $name takes anywhere between ${requiredArguments.size - optionalArguments.size} and ${requiredArguments.size} arguments",
-                            "InvalidArgumentsException",
-                            origins
+                            "InvalidArgumentsException"
                         )
                     }
                 }
             } else {
                 if (arguments.size < requiredArguments.size) throw LanguageException(
                     "Function $name takes at least ${requiredArguments.size}",
-                    "InvalidArgumentsException",
-                    origins
+                    "InvalidArgumentsException"
                 )
             }
             requiredArguments.forEachIndexed { index, argument ->
                 val obj = arguments[index]
-                checkArgument(name, argument, obj, origins)
+                checkArgument(name, argument, obj)
             }
             optionalArguments.forEachIndexed { index, argument ->
                 val obj = arguments.getOrNull(index + requiredArguments.size)
                 if (obj != null) {
-                    checkArgument(name, argument, obj, origins)
+                    checkArgument(name, argument, obj)
                 }
             }
             if (infiniteArguments) {
@@ -140,8 +134,7 @@ abstract class Engine<T : Scope>(
                         function.infiniteArgumentsName ?: "none",
                         function.infiniteArgumentsNullable,
                         function.infiniteArgumentsType,
-                        argument,
-                        origins
+                        argument
                     )
                 }
             }
@@ -163,20 +156,17 @@ abstract class Engine<T : Scope>(
         functionName: String,
         argument: ArgumentDescriptor,
         obj: Object,
-        origins: List<OriginNode>
     ) {
         val nullable = argument.nullable
         val type = argument.type
         if (!nullable && obj.objectType == ObjectType.NULL) throw LanguageException(
             "Function $functionName takes non-null type for argument ${argument.name}",
             "InvalidTypeException",
-            origins
         )
         if (type != null && obj.objectType != ObjectType.NULL) {
             if (obj.objectType != type) throw LanguageException(
                 "Function $functionName takes ${type.toNaturalName()} for argument ${argument.name}",
                 "InvalidTypeException",
-                origins
             )
         }
     }
@@ -186,19 +176,16 @@ abstract class Engine<T : Scope>(
         argumentName: String,
         nullable: Boolean,
         type: ObjectType?,
-        obj: Object,
-        origins: List<OriginNode>
+        obj: Object
     ) {
         if (!nullable && obj.objectType == ObjectType.NULL) throw LanguageException(
             "Function $functionName takes non-null type for infinite arguments $argumentName",
             "InvalidTypeException",
-            origins
         )
         if (type != null && obj.objectType != ObjectType.NULL) {
             if (obj.objectType != type) throw LanguageException(
                 "Function $functionName takes ${type.toNaturalName()} for infinite arguments $argumentName",
                 "InvalidTypeException",
-                origins
             )
         }
     }
@@ -209,19 +196,16 @@ abstract class Engine<T : Scope>(
         itemsNullable: Boolean,
         itemsType: ObjectType?,
         list: List<Object>,
-        origins: List<OriginNode>
     ) {
         list.forEach { obj ->
             if (!itemsNullable && obj.objectType == ObjectType.NULL) throw LanguageException(
                 "Function $functionName takes non-null list for argument $argumentName",
                 "InvalidTypeException",
-                origins
             )
             if (itemsType != null && obj.objectType != ObjectType.NULL) {
                 if (obj.objectType != itemsType) throw LanguageException(
                     "Function $functionName takes ${itemsType.toNaturalName()} list for argument $argumentName",
                     "InvalidTypeException",
-                    origins
                 )
             }
         }

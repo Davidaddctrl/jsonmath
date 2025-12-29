@@ -3,20 +3,18 @@ package com.davidlukash.jsonmath.engine.normal
 import com.davidlukash.jsonmath.data.Object
 import com.davidlukash.jsonmath.data.ObjectType
 import com.davidlukash.jsonmath.engine.basic.BasicScope
-import com.davidlukash.jsonmath.engine.basic.OriginNode
 
 abstract class Scope(
     val scopeType: ScopeType
 ) : BasicScope() {
     abstract fun listVariables(): List<VariableDescriptor>
 
-    fun getVariableDescriptor(name: String, origins: List<OriginNode>): VariableDescriptor {
+    fun getVariableDescriptor(name: String): VariableDescriptor {
         val variables = listVariables()
         val variable = variables.find { it.name == name }
         if (variable == null) throw LanguageException(
             "Variable $name does not exist",
             "VariableNotFoundException",
-            origins
         )
         return variable
     }
@@ -25,42 +23,38 @@ abstract class Scope(
         return listVariables().any { it.name == name }
     }
 
-    fun getVariable(name: String, origins: List<OriginNode>): Object {
-        val variable = getVariableDescriptor(name, origins)
+    fun getVariable(name: String): Object {
+        val variable = getVariableDescriptor(name)
         if (variable.get == null) throw LanguageException(
             "Variable $name is not readable",
             "VariableUnreadableException",
-            origins
         )
         return variable.get()
     }
 
-    fun setVariable(name: String, value: Object, origins: List<OriginNode>) {
+    fun setVariable(name: String, value: Object) {
         if (variableExists(name)) {
-            val variable = getVariableDescriptor(name, origins)
+            val variable = getVariableDescriptor(name)
             if (variable.set == null) throw LanguageException(
                 "Variable $name is not mutable",
                 "VariableImmutableException",
-                origins
             )
             if (!variable.expectedTypeNullable && value.objectType == ObjectType.NULL) throw LanguageException(
                 "Variable $name is not nullable",
-                exceptionType = "InvalidTypeException",
-                origins
+                "InvalidTypeException",
             )
             if (variable.expectedType != null && value.objectType != ObjectType.NULL)
                 if (value.objectType != variable.expectedType)
                     throw LanguageException(
                         "Variable $name is a ${variable.expectedType.toNaturalName()}",
-                        exceptionType = "InvalidTypeException",
-                        origins
+                        "InvalidTypeException",
                     )
 
             variable.set(value)
         } else {
-            addVariable(name, value, origins)
+            addVariable(name, value)
         }
     }
 
-    abstract fun addVariable(name: String, value: Object, origins: List<OriginNode>)
+    abstract fun addVariable(name: String, value: Object)
 }
