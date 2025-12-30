@@ -18,6 +18,18 @@ data class Object(
     fun asNumber(): BigDecimal? =
         if (objectType == ObjectType.NUMBER) number?.let { BigDecimal.parseString(it) } else null
 
+
+    fun asInteger(): BigDecimal? {
+        if (objectType != ObjectType.NUMBER) {
+            return null
+        }
+        val value = number!!.toBigDecimal()
+        if (!value.isWholeNumber()) {
+            return null
+        }
+        return value
+    }
+
     fun asBoolean(): Boolean? =
         if (objectType == ObjectType.BOOLEAN) boolean!! else null
 
@@ -81,7 +93,67 @@ data class Object(
 
     fun asExpression(preMessage: String): Expression {
         if (objectType != ObjectType.EXPRESSION) {
-            throw LanguageException("$preMessage must be a Expression", "InvalidTypeException")
+            throw LanguageException("$preMessage must be an Expression", "InvalidTypeException")
+        }
+        return expression!!
+    }
+    
+    fun asNullableNumber(preMessage: String): BigDecimal? {
+        if (objectType == ObjectType.NULL) return null
+        if (objectType != ObjectType.NUMBER) {
+            throw LanguageException("$preMessage must be a Number?", "InvalidTypeException")
+        }
+        return number!!.toBigDecimal()
+    }
+    
+    fun asNullableInteger(preMessage: String): BigDecimal? {
+        if (objectType == ObjectType.NULL) return null
+        if (objectType != ObjectType.NUMBER) {
+            throw LanguageException("$preMessage must be an Integer?", "InvalidTypeException")
+        }
+        val value = number!!.toBigDecimal()
+        if (!value.isWholeNumber()) {
+            throw LanguageException("$preMessage must be an Integer?", "InvalidTypeException")
+        }
+        return value
+    }
+
+    fun asNullableBoolean(preMessage: String): Boolean? {
+        if (objectType == ObjectType.NULL) return null
+        if (objectType != ObjectType.BOOLEAN) {
+            throw LanguageException("$preMessage must be a Boolean?", "InvalidTypeException")
+        }
+        return boolean!!
+    }
+
+    fun asNullableString(preMessage: String): String? {
+        if (objectType == ObjectType.NULL) return null
+        if (objectType != ObjectType.STRING) {
+            throw LanguageException("$preMessage must be a String?", "InvalidTypeException")
+        }
+        return string!!
+    }
+
+    fun asNullableList(preMessage: String): List<Object>? {
+        if (objectType == ObjectType.NULL) return null
+        if (objectType != ObjectType.LIST) {
+            throw LanguageException("$preMessage must be a List?", "InvalidTypeException")
+        }
+        return list!!
+    }
+
+    fun asNullableDictionary(preMessage: String): Map<Object, Object>? {
+        if (objectType == ObjectType.NULL) return null
+        if (objectType != ObjectType.DICTIONARY) {
+            throw LanguageException("$preMessage must be a Dictionary?", "InvalidTypeException")
+        }
+        return dictionary!!
+    }
+
+    fun asNullableExpression(preMessage: String): Expression? {
+        if (objectType == ObjectType.NULL) return null
+        if (objectType != ObjectType.EXPRESSION) {
+            throw LanguageException("$preMessage must be an Expression?", "InvalidTypeException")
         }
         return expression!!
     }
