@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.davidlukash.jsonmath"
-version = "1.0.5"
+version = "1.0.8"
 
 publishing {
     publications {

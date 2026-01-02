@@ -99,7 +99,7 @@ fun <T : Scope> Engine<T>.registerStandardDictionary() {
                 returnType = ObjectType.BOOLEAN,
                 arguments = listOf(
                     ArgumentDescriptor(name = "dictionary", type = ObjectType.DICTIONARY),
-                    ArgumentDescriptor(name = "key", type = ObjectType.STRING)
+                    ArgumentDescriptor(name = "key", type = null, nullable = true)
                 )
             ) { args, _, _ ->
                 createObject(args[0].asDictionary()!!.containsKey(args[1]))
@@ -110,7 +110,7 @@ fun <T : Scope> Engine<T>.registerStandardDictionary() {
                 returnType = ObjectType.BOOLEAN,
                 arguments = listOf(
                     ArgumentDescriptor(name = "dictionary", type = ObjectType.DICTIONARY),
-                    ArgumentDescriptor(name = "value", type = ObjectType.STRING)
+                    ArgumentDescriptor(name = "value", type = null, nullable = true)
                 )
             ) { args, _, _ ->
                 createObject(args[0].asDictionary()!!.containsValue(args[1]))
