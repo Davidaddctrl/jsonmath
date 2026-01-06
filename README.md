@@ -1,0 +1,1 @@
+This is a simple KMP library for json code evaluation. It was originally intended for simple math operations but has grown into a larger library that supports number, boolean, string, list, dict
