@@ -1,2 +1,1 @@
-This is a simple KMP library I built to evaluate mathematical expressions and be able to modify values.
-Currently, it only supports number values and booleans (as numbers). This is by design. It is meant to be lightweight
+This is a simple KMP library for json code evaluation. It was originally intended for simple math operations but has grown into a larger library that supports number, boolean, string, list, dict

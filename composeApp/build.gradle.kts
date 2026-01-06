@@ -55,10 +55,6 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.bignum)
         }
-
-        commonTest.dependencies {
-
-        }
     }
 }
 
